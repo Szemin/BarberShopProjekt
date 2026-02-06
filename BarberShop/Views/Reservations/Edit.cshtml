@@ -1,0 +1,44 @@
+﻿@model BarberShop.Models.Reservation
+
+@{
+    ViewData["Title"] = "Zarządzanie Rezerwacją";
+}
+
+<h1>Zarządzaj Rezerwacją</h1>
+
+<div>
+    <hr />
+    <dl class="row">
+        <dt class="col-sm-2">Klient</dt>
+        <dd class="col-sm-10">@Model.User?.Email</dd>
+
+        <dt class="col-sm-2">Usługa</dt>
+        <dd class="col-sm-10">@Model.Service?.Name (@Model.Service?.Price zł)</dd>
+
+        <dt class="col-sm-2">Data wizyty</dt>
+        <dd class="col-sm-10">@Model.Date.ToString("dd.MM.yyyy HH:mm")</dd>
+    </dl>
+</div>
+
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Edit">
+            <input type="hidden" asp-for="Id" />
+
+            <div class="form-group mb-3">
+                <label class="control-label fw-bold">Zmień Status:</label>
+                <select name="status" class="form-control" asp-for="Status">
+                    <option value="Oczekująca">Oczekująca</option>
+                    <option value="Zatwierdzona">Zatwierdzona</option>
+                    <option value="Zrealizowana">Zrealizowana</option>
+                    <option value="Anulowana">Anulowana</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <input type="submit" value="Zapisz zmiany" class="btn btn-primary" />
+                <a asp-action="Index" class="btn btn-secondary">Powrót</a>
+            </div>
+        </form>
+    </div>
+</div>

@@ -1,0 +1,136 @@
+﻿@model IEnumerable<BarberShop.Models.Reservation>
+
+@{
+    ViewData["Title"] = "Moje Rezerwacje";
+}
+
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+        <strong>Uwaga!</strong> @TempData["Error"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+}
+
+<h1>Historia Wizyt</h1>
+
+<p>
+    <a asp-action="Create" class="btn btn-primary">Umów nową wizytę</a>
+</p>
+
+<table class="table table-hover">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.Date)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Status)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Service)
+            </th>
+
+            @if (User.IsInRole("Admin"))
+            {
+                <th>Klient</th>
+            }
+            <th>Opcje</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>
+                    @item.Date.ToString("dd.MM.yyyy HH:mm")
+                </td>
+                <td>
+                    @{
+                        string badgeClass = "badge bg-secondary";
+
+                        if (item.Status == "Zatwierdzona")
+                        {
+                            badgeClass = "badge bg-success";
+                        }
+                        else if (item.Status == "Anulowana" || item.Status == "Odrzucona")
+                        {
+                            badgeClass = "badge bg-danger";
+                        }
+                        else if (item.Status == "Zrealizowana")
+                        {
+                            badgeClass = "badge bg-primary";
+                        }
+                    }
+                    <span class="@badgeClass" style="font-size: 0.9rem; padding: 8px 12px;">
+                        @item.Status
+                    </span>
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Service.Name)
+                </td>
+
+                @if (User.IsInRole("Admin"))
+                {
+                    <td>
+                        @item.User?.Email
+                    </td>
+                }
+
+                <td>
+                    @if (User.IsInRole("Admin"))
+                    {
+                        <a asp-action="Edit" asp-route-id="@item.Id">Edytuj (Status)</a>
+                        <span>|</span>
+                    }
+
+                    @if (item.Status != "Zrealizowana" && item.Status != "Anulowana")
+                    {
+                        <a asp-action="Delete" asp-route-id="@item.Id" class="text-danger fw-bold">Anuluj</a>
+                    }
+                    else
+                    {
+                        <span class="text-muted fst-italic">Zakończona</span>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+@section Scripts {
+    <script>
+
+        var successMsg = '@Html.Raw(TempData["SuccessMessage"])';
+        var deleteMsg  = '@Html.Raw(TempData["DeleteMessage"])';
+
+        // rezerwacja
+        if (successMsg) {
+            Swal.fire({
+                title: 'CHWAŁA BOHATEROM!',
+                html: '<div class="text-center">' + successMsg + '</div>',
+                icon: 'success',
+                background: '#1a1a1a',
+                color: '#D4AF37',
+                confirmButtonColor: '#D4AF37',
+                confirmButtonText: 'DALEJ',
+                showClass: { popup: 'animate__animated animate__fadeInDown' },
+                hideClass: { popup: 'animate__animated animate__fadeOutUp' }
+            });
+        }
+
+        // anulacja
+        if (deleteMsg) {
+            Swal.fire({
+                title: 'WIZYTA ODWOŁANA',
+                html: '<div class="text-center">' + deleteMsg + '</div>',
+                icon: 'warning',               
+                background: '#1a1a1a',         
+                color: '#D4AF37',              
+                confirmButtonColor: '#d9534f', 
+                confirmButtonText: 'ROZUMIEM',
+                showClass: { popup: 'animate__animated animate__fadeInDown' },
+                hideClass: { popup: 'animate__animated animate__fadeOutUp' }
+            });
+        }
+    </script>
+}

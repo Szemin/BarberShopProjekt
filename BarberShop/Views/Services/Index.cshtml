@@ -1,0 +1,70 @@
+﻿@using Microsoft.AspNetCore.Identity
+@model IEnumerable<BarberShop.Models.Service>
+
+@{
+    ViewData["Title"] = "Oferta";
+}
+
+<div class="text-center mb-5">
+    <h1 class="display-4 text-uppercase fw-bold" style="color: #D4AF37; text-shadow: 2px 2px 4px #000;">
+         Valhalla Hair Department 
+    </h1>
+    <p class="lead">Wybierz oręż dla swojej brody i włosów</p>
+</div>
+
+@if (User.IsInRole("Admin"))
+{
+    <div class="text-center mb-4">
+        <a asp-action="Create" class="btn btn-outline-warning"> Dodaj nową usługę do cennika</a>
+    </div>
+}
+
+<table class="table table-hover align-middle">
+    <thead>
+        <tr>
+            <th class="text-warning">NAZWA USŁUGI</th>
+            <th class="text-warning">OPIS</th>
+            <th class="text-warning">CENA</th>
+            <th class="text-warning">CZAS (MIN)</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td class="fw-bold">
+                    @Html.DisplayFor(modelItem => item.Name)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Description)
+                </td>
+                <td class="fw-bold text-success">
+                    @Html.DisplayFor(modelItem => item.Price)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.DurationMinutes)
+                </td>
+                <td class="text-end" style="min-width: 200px;">
+
+                    <a asp-controller="Reservations" asp-action="Create" asp-route-serviceId="@item.Id" class="btn btn-sm btn-primary me-2 mb-1">
+                         Zarezerwuj
+                    </a>
+
+                    <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-sm btn-outline-light mb-1">
+                        Opis
+                    </a>
+
+                    @if (User.IsInRole("Admin"))
+                    {
+                        <div style="font-size: 0.8rem;" class="mt-1">
+                            <a asp-action="Edit" asp-route-id="@item.Id" class="text-muted">Edytuj</a>
+                            <span class="text-muted">|</span>
+                            <a asp-action="Delete" asp-route-id="@item.Id" class="text-muted">Usuń</a>
+                        </div>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

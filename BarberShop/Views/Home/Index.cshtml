@@ -1,0 +1,170 @@
+﻿@{
+    ViewData["Title"] = "Ascardian Cut Club";
+}
+
+<style>
+    .hero-section {
+        background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1503951914875-befbb6470521?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80');
+        background-size: cover;
+        background-position: center;
+        color: #D4AF37;
+        padding: 100px 20px;
+        text-align: center;
+        border-radius: 10px;
+        border: 2px solid #D4AF37;
+        box-shadow: 0 0 15px #D4AF37;
+    }
+
+    .asgard-btn {
+        background-color: #D4AF37;
+        color: black;
+        font-weight: bold;
+        padding: 15px 30px;
+        font-size: 1.2rem;
+        border: none;
+        text-transform: uppercase;
+        margin-top: 20px;
+        transition: 0.3s;
+    }
+
+        .asgard-btn:hover {
+            background-color: #b38f28;
+            color: white;
+            text-decoration: none;
+        }
+
+    .admin-card {
+        background-color: #222;
+        border: 1px solid #D4AF37;
+        color: white;
+        text-align: center;
+        padding: 20px;
+        border-radius: 5px;
+        margin-bottom: 20px;
+        box-shadow: 0 0 10px rgba(0,0,0,0.5);
+    }
+
+        .admin-card h2 {
+            color: #D4AF37;
+            font-size: 2.5rem;
+        }
+</style>
+
+@if (User.IsInRole("Admin"))
+{
+    <div class="text-center mb-5">
+        <h1 class="display-4 text-uppercase fw-bold" style="color: #D4AF37; font-family: 'Cinzel', serif;">Skarbiec Odyna</h1>
+        <p class="lead text-muted">Statystyki Twojego królestwa</p>
+    </div>
+
+    <div class="row">
+        <div class="col-md-4">
+            <div class="admin-card">
+                <h3>Złoto w Skarbcu</h3>
+                <h2>@ViewBag.TotalEarnings.ToString("0.00") zł</h2>
+                <p>Przychód całkowity</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="admin-card">
+                <h3>Wojowników na fotelu</h3>
+                <h2>@ViewBag.TotalReservations</h2>
+                <p>Wszystkie rezerwacje</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="admin-card">
+                <h3>Oczekują na werdykt</h3>
+                <h2>@ViewBag.PendingReservations</h2>
+                <p>Status: Oczekująca</p>
+                <a asp-controller="Reservations" asp-action="Index" class="btn btn-sm btn-outline-warning">Zarządzaj</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="row justify-content-center mt-4">
+        <div class="col-md-8">
+            <div class="card bg-dark border-warning shadow-lg" style="border: 1px solid #D4AF37;">
+                <div class="card-header border-warning text-center fw-bold" style="color: #D4AF37; background-color: #111;">
+                    Popularność Usług
+                </div>
+                <div class="card-body" style="background-color: #222;">
+                    <canvas id="mainChart" style="max-height: 400px;"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        var labels = @Html.Raw(Json.Serialize(ViewBag.ChartLabels));
+        var dataPoints = @Html.Raw(Json.Serialize(ViewBag.ChartData));
+
+        if (labels && dataPoints) {
+            var ctx = document.getElementById('mainChart').getContext('2d');
+            new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        data: dataPoints,
+                        backgroundColor: [
+                            '#D4AF37', // Złoty
+                            '#198754', // Zielony
+                            '#0d6efd', // Niebieski
+                            '#dc3545', // Czerwony
+                            '#6f42c1', // Fioletowy
+                            '#adb5bd'  // Szary
+                        ],
+                        borderColor: '#222',
+                        borderWidth: 2
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: {
+                                color: '#fff',
+                                font: { size: 14 }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+    </script>
+}
+else
+{
+    <div class="hero-section">
+        <h1 class="display-3 fw-bold text-uppercase" style="font-family: 'Cinzel', serif;">Ascardian Cut Club</h1>
+        <p class="lead mb-4">Niech Twoja broda będzie godna bogów</p>
+        <hr style="border-color: #D4AF37; max-width: 200px; margin: 20px auto;">
+
+        <p>Strzyżenie, golenie brzytwą, stylizowanie i klimatyczna muzyka</p>
+
+        <a asp-controller="Services" asp-action="Index" class="btn asgard-btn">Zobacz Ofertę</a>
+
+        @if (User.Identity.IsAuthenticated)
+        {
+            <a asp-controller="Reservations" asp-action="Index" class="btn asgard-btn ms-2" style="background-color: transparent; border: 2px solid #D4AF37; color: #D4AF37;">Moje Wizyty</a>
+        }
+    </div>
+
+    <div class="row mt-5 text-center">
+        <div class="col-md-4">
+            <h3 class="text-warning">Precyzja</h3>
+            <p>Cięcia ostre jak miecz Heimdalla</p>
+        </div>
+        <div class="col-md-4">
+            <h3 class="text-warning">Klimat</h3>
+            <p>Atmosfera taka jak sam Walaskjalf</p>
+        </div>
+        <div class="col-md-4">
+            <h3 class="text-warning">Tradycja</h3>
+            <p>Pielęgnacja brody zgodna z nordycką sztuką</p>
+        </div>
+    </div>
+}

@@ -1,0 +1,75 @@
+﻿@page
+@model RegisterModel
+@{
+    ViewData["Title"] = "Rejestracja";
+}
+
+<style>
+    .form-control, label, h1, h2, p {
+        font-family: 'Lato', sans-serif !important;
+        text-transform: none !important;
+    }
+
+    .register-container {
+        max-width: 500px;
+        margin: 50px auto;
+        padding: 30px;
+        background-color: #1a1a1a;
+        border: 1px solid #444;
+        border-radius: 8px;
+    }
+
+    .form-label {
+        color: #ddd;
+        font-weight: bold;
+        margin-bottom: 5px;
+    }
+</style>
+
+<div class="row">
+    <div class="col-md-12">
+        <div class="register-container">
+            <h2 class="text-center mb-4 text-white">Załóż nowe konto</h2>
+
+            <form id="registerForm" asp-route-returnUrl="@Model.ReturnUrl" method="post">
+                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+                <div class="mb-3">
+                    <label asp-for="Input.FirstName" class="form-label">Imię</label>
+                    <input asp-for="Input.FirstName" class="form-control" aria-required="true" placeholder="Np. Jan" />
+                    <span asp-validation-for="Input.FirstName" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Input.LastName" class="form-label">Nazwisko</label>
+                    <input asp-for="Input.LastName" class="form-control" aria-required="true" placeholder="Np. Kowalski" />
+                    <span asp-validation-for="Input.LastName" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Input.Email" class="form-label">Email</label>
+                    <input asp-for="Input.Email" class="form-control" autocomplete="username" aria-required="true" placeholder="name@example.com" />
+                    <span asp-validation-for="Input.Email" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Input.Password" class="form-label">Hasło</label>
+                    <input asp-for="Input.Password" class="form-control" autocomplete="new-password" aria-required="true" placeholder="Wpisz hasło..." />
+                    <span asp-validation-for="Input.Password" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Input.ConfirmPassword" class="form-label">Potwierdź hasło</label>
+                    <input asp-for="Input.ConfirmPassword" class="form-control" autocomplete="new-password" aria-required="true" placeholder="Powtórz hasło..." />
+                    <span asp-validation-for="Input.ConfirmPassword" class="text-danger"></span>
+                </div>
+
+                <button id="registerSubmit" type="submit" class="btn btn-lg btn-primary w-100 fw-bold">ZAREJESTRUJ SIĘ</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

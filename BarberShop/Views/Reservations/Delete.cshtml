@@ -1,0 +1,47 @@
+﻿@model BarberShop.Models.Reservation
+
+@{
+    ViewData["Title"] = "Odwołanie wizyty";
+}
+
+<div class="container mt-5">
+    <div class="card bg-dark text-white border-danger" style="max-width: 600px; margin: 0 auto; border-width: 2px;">
+        <div class="card-header bg-danger text-white text-center">
+            <h3 class="m-0">Odwołanie Rezerwacji</h3>
+        </div>
+
+        <div class="card-body text-center">
+            <h4 class="card-title text-uppercase text-warning mb-4">Czy na pewno chcesz odwołać rezerwację?</h4>
+            <p class="lead">Termin przepadnie bezpowrotnie.</p>
+
+            <hr style="background-color: #555;">
+
+            <dl class="row text-start mt-4">
+                <dt class="col-sm-4 text-secondary">Data wizyty:</dt>
+                <dd class="col-sm-8 fw-bold">@Model.Date.ToString("dd.MM.yyyy HH:mm")</dd>
+
+                <dt class="col-sm-4 text-secondary">Klient:</dt>
+                <dd class="col-sm-8">@(Model.User?.Email ?? "Nieznany wiking")</dd>
+
+                <dt class="col-sm-4 text-secondary">Usługa:</dt>
+                <dd class="col-sm-8 text-warning">@Model.Service?.Name</dd>
+
+                <dt class="col-sm-4 text-secondary">Cena:</dt>
+                <dd class="col-sm-8">@Model.Service?.Price zł</dd>
+            </dl>
+        </div>
+
+        <div class="card-footer text-center bg-secondary">
+            <form asp-action="Delete">
+                <input type="hidden" asp-for="Id" />
+
+                <button type="submit" class="btn btn-danger btn-lg me-2">
+                    Tak, odwołaj wizytę
+                </button>
+                <a asp-action="Index" class="btn btn-dark border-light">
+                    Nie, wracam do listy
+                </a>
+            </form>
+        </div>
+    </div>
+</div>
